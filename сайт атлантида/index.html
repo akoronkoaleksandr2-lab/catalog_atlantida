@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Атлантида — каталог рыбы и морепродуктов</title>
+
+<meta name="description" content="Каталог рыбы и морепродуктов «Атлантида»: пресервы из сельди, икра, копчёная и вяленая рыба. Заказ через WhatsApp.">
+<meta property="og:title" content="Атлантида — каталог рыбы и морепродуктов">
+<meta property="og:description" content="Соберите свой список и отправьте заказ в WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23145661'/%3E%3Cpath d='M5 16c4-7 13-8 18-1l5-4c-2 3-2 7 0 10l-5-4c-5 7-14 6-18-1z' fill='%23edd49a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<div class="sea" aria-hidden="true" id="sea"></div>
+
+<header>
+ <div class="wrap head">
+  <a class="btn teal" id="goCat" href="#catalog" data-go="catalog"><span><span class="long">Перейти к каталогу</span><span class="short">Каталог</span></span></a>
+   <div class="actions">
+    <button class="btn" id="pdf" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Прайс PDF</button>
+    <a class="btn green" id="waTop" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/></svg><span><span class="long">Написать в </span>WhatsApp</span></a>
+    <button class="btn" id="openList" type="button" aria-haspopup="dialog">Мой список <span class="count" id="count">0</span></button>
+   </div>
+  <a class="brand" href="#top" data-go="top"><b>Атлантида</b><span>дары рек и морей</span></a>
+ </div>
+</header>
+
+<main>
+ <div class="wrap hero">
+  <div>
+   <h1>Вкус большой воды <em>к вашему столу</em></h1>
+   <p class="lead">Пресервы из сельди, икра, копчёная и вяленая рыба. Соберите свой список и отправьте его нам в WhatsApp.</p>
+   <a class="btn teal big" href="#catalog" data-go="catalog">Смотреть ассортимент ↓</a>
+   <div class="stats">
+    <div><b id="sItems"></b><span id="sItemsL"></span></div>
+    <div><b id="sCats"></b><span id="sCatsL"></span></div>
+    <div class="motto">Один каталог — всё по порядку</div>
+   </div>
+  </div>
+  <div class="visual">
+   <div class="frame"><img src="glavnoe-foto.jpg" alt="Сельдь «А-ля лосось» в масле, Атлантида"></div>
+   <img class="bubble" src="ikra-krasnaya.jpg" alt="Красная белковая икра">
+  </div>
+ </div>
+
+ <section class="wrap" id="catalog">
+  <div class="title">
+   <h2>Наш ассортимент</h2>
+   <p>Нажмите «+», чтобы добавить товар в список</p>
+   <div class="demo" id="demo">Демоверсия: часть позиций добавлена для примера</div>
+  </div>
+  <div class="search">
+   <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+   <input id="q" type="search" placeholder="Найти рыбу, рулет или вкус..." aria-label="Поиск по каталогу" autocomplete="off">
+   <button class="x" id="qx" type="button" aria-label="Очистить поиск" hidden>×</button>
+   <span class="found" id="found" aria-live="polite"></span>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Разделы"></div>
+  <div id="list"></div>
+  <div class="none box" id="none" hidden><p>Ничего не нашли. Попробуйте другое слово или все разделы.</p><button class="btn teal" id="reset" type="button">Показать всё</button></div>
+ </section>
+</main>
+<footer><div class="wrap">Атлантида · рыба и морепродукты · Караганда</div></footer>
+
+<button class="btn" id="motion" type="button"></button>
+<div id="toast" role="status"></div>
+
+<dialog id="drawer" aria-label="Мой список">
+ <div class="d-head"><h2>Мой список</h2><button class="x" id="close" type="button" aria-label="Закрыть">×</button></div>
+ <div class="d-body" id="items"></div>
+ <div class="d-foot" id="foot">
+  <div class="total"><span>Итого</span><b id="total"></b></div>
+  <div class="hint" id="hint"></div>
+  <a class="btn green big" id="send" target="_blank" rel="noopener">Отправить список в WhatsApp</a>
+  <div class="two"><button class="btn" id="copy" type="button">Скопировать текст</button><button class="btn" id="clear" type="button">Очистить</button></div>
+ </div>
+</dialog>
+
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
